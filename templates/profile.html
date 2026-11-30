@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}My Profile{% endblock %}{% block content %}
+<section class="panel narrow"><h1>Profile Management</h1>
+{% if current_user.image_filename %}<img class="profile-image large" src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" alt="Profile picture">{% else %}<p>No profile picture uploaded yet.</p>{% endif %}
+<form method="POST" enctype="multipart/form-data"><label>Display name</label>
+<input name="display_name" value="{{ current_user.display_name }}" maxlength="100" required>
+<label>Profile picture (JPG, JPEG, PNG; maximum 2 MB)</label><input type="file" name="profile_image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+<button type="submit">Save Changes</button></form><p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p></section>{% endblock %}

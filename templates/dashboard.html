@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<section class="panel"><div class="welcome"><div><h1>Welcome, {{ current_user.display_name }}!</h1>
+<p>Account role: <strong>{{ current_user.role|capitalize }}</strong></p></div>
+{% if current_user.image_filename %}<img class="profile-image" src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" alt="Profile picture">
+{% else %}<div class="avatar">No photo</div>{% endif %}</div>
+<h2>Student Records</h2>
+{% if current_user.role == "admin" %}<h3>Add New Student</h3>
+<form method="POST" action="{{ url_for('add_student') }}" class="inline">
+<input name="full_name" placeholder="Student full name" required><input type="email" name="email" placeholder="Student email" required><button>Add Student</button></form>
+{% else %}<p class="notice">You have read-only access to student records.</p>{% endif %}
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Full Name</th><th>Email</th>{% if current_user.role == "admin" %}<th>Action</th>{% endif %}</tr></thead>
+<tbody>{% for student in students %}<tr><td>{{ student.id }}</td><td>{{ student.full_name }}</td><td>{{ student.email }}</td>
+{% if current_user.role == "admin" %}<td><form method="POST" action="{{ url_for('delete_student', student_id=student.id) }}"><button class="delete">Delete</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ 4 if current_user.role == 'admin' else 3 }}">No student records found.</td></tr>{% endfor %}</tbody></table></div>
+<p><a href="{{ url_for('profile') }}">Edit your profile</a></p></section>{% endblock %}
